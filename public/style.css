@@ -167,6 +167,8 @@ a { color: var(--ink); }
 .info-hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 0.93rem; margin: 12px 0; }
 .info-hours strong { font-weight: 700; }
 .info-hours span { color: var(--ink2); }
+footer.site .info-hours span { color: #C9DCCE; }
+footer.site .srcline { color: #C9DCCE; opacity: 1; }
 .info-mail { word-break: break-all; }
 .ctaband { text-align: center; }
 .ctaband .ctarow { justify-content: center; margin-top: 18px; }
