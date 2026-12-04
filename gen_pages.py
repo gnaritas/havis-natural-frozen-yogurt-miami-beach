@@ -12,7 +12,7 @@ IDX = os.path.join(PUB, "index.html")
 ORIGIN = "https://havis-natural-frozen-yogurt-miami-beach-demo.up.railway.app"
 
 src = open(IDX, encoding="utf-8").read()
-HEAD = src[: src.index("</head>") + len("</head>")]
+HEAD = src[src.index("<head"): src.index("</head>") + len("</head>")]
 TITLE_STR = "<title>Self-Serve Frozen Yogurt — Havi's Natural, Miami Beach FL</title>"
 DESC_STR = ('<meta name="description" content="Havi\'s Natural is a self-serve frozen yogurt shop at 754 W 41st St in Miami Beach — natural ingredients, no refined sugar, kosher dairy certified, Greek yogurt with up to 25g protein.">')
 assert TITLE_STR in HEAD and DESC_STR in HEAD
@@ -30,7 +30,7 @@ def page(fname, title, desc, h1, lede_html, sections, extras=""):
     head = head.replace('rel="canonical" href="' + ORIGIN + '/"', 'rel="canonical" href="' + ORIGIN + "/" + fname + '"')
     head = re.sub(r'(<meta property="og:title" content=")[^"]*(")', r"\g<1>" + title + r"\g<2>", head)
     head = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', r"\g<1>" + title + r"\g<2>", head)
-    body = PRE_FOOTER + sections + extras + "\n</main>\n" + FOOTER
+    body = HEADER + '\n<main id="main">\n' + sections + extras + "\n</main>\n" + FOOTER
     html = "<!DOCTYPE html>\n<!-- BUILT-2026-12-04 -->\n<html lang=\"en\">\n" + head + "\n<body>\n" + body
     open(os.path.join(PUB, fname), "w", encoding="utf-8").write(html)
     return html
@@ -175,7 +175,7 @@ open(os.path.join(PUB, "about.html"), "w").write(page(
     "</div>"
     '<p class="srcline">Story from @havisnatural posts (Nov 6 &amp; Nov 28, 2026), yeahthatskosher.com and newsy-today.com opening coverage (Nov 2026), and koshermiami.org.</p>'
     '<p class="minrow"><a href="/visit">Hours &amp; directions</a><a href="/contact">Say hello</a><a href="/flavors">See the flavors</a></p>'
-    '</div></section>'
+    '</div></div></section>'
     + a + ld_faq(anodes) + ld_crumb([("About", "about.html")]) + ld_service(
         "Kosher self-serve frozen yogurt shop",
         "A family-owned self-serve frozen yogurt shop on Miami Beach's kosher 41st Street, soft-opened November 8, 2026.",
@@ -259,7 +259,7 @@ open(os.path.join(PUB, "404.html"), "w").write(page(
     '<p class="minrow"><a href="/">Back home</a><a href="/visit">Hours &amp; directions</a><a href="/contact">Contact</a></p></div></section>'))
 
 # ---------------- sitemap ----------------
-urls = ["", "flavors.html", "yogurt.html", "toppings.html", "about.html", "visit.html", "contact.html", "privacy.html"]
+urls = ["", "flavors", "yogurt", "toppings", "about", "visit", "contact", "privacy"]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
@@ -274,7 +274,7 @@ checks = {
     "toppings.html": ["Granola", "Nuts", "Fresh fruit", "handpicked"],
     "about.html": ["mom of five", "November 8, 2026", "BobaTbot", "KDM", "FAQPage"],
     "visit.html": ["754 W 41st St", "1 hour after Shabbos", "Uber Eats", "<iframe"],
-    "contact.html": ['action="/contact"', "jikunis@gmail.com", "917-912-9331"],
+    "contact.html": ['action="/contact"', "jikunis@gmail.com", "(917) 912-9331"],
     "privacy.html": ["no cookies", "Google"],
     "thanks.html": ["Got it"],
     "404.html": ["melted"],
